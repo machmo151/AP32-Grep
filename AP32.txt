@@ -1,0 +1,32 @@
+# AP32 - Comandos de búsqueda con grep
+# Ejecutar los comandos desde la carpeta donde se encuentre anillo.txt.
+
+# 1. Buscar "agujero" en minúscula, aunque forme parte de otras palabras.
+grep 'agujero' anillo.txt
+
+# 2. Buscar "agujero" sin distinguir mayúsculas y minúsculas.
+grep -i 'agujero' anillo.txt
+
+# 3. Buscar únicamente la palabra "anillo" en minúscula.
+grep -w 'anillo' anillo.txt
+
+# 4. Mostrar el número de las líneas que no contienen "anillo", ignorando mayúsculas.
+grep -inv 'anillo' anillo.txt
+
+# 5. Buscar las líneas que empiezan por "Frodo".
+grep '^Frodo' anillo.txt
+
+# 6. Buscar las líneas que acaban por "Mordor".
+grep 'Mordor$' anillo.txt
+
+# 7. Buscar líneas que contienen "fue" y, después, cualquier texto y "que".
+grep 'fue.*que' anillo.txt
+
+# 8. Buscar la palabra exacta "elfo" en minúscula y mostrar las 2 líneas anteriores.
+grep -B 2 -w 'elfo' anillo.txt
+
+# 9. Buscar "compañía" sin distinguir mayúsculas y mostrar 1 línea posterior.
+grep -i -A 1 'compañía' anillo.txt
+
+# 10. Buscar líneas que contienen "Gandalf" y "Gris", en cualquier orden.
+grep -E 'Gandalf.*Gris|Gris.*Gandalf' anillo.txt
